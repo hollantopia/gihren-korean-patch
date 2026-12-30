@@ -1,0 +1,11 @@
+*.img
+*.bin
+*.cue
+*.ccd
+*.sub
+*.iso
+*.xdelta
+*.exe
+dist/
+test/
+work/
