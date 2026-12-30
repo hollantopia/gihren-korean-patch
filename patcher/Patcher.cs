@@ -12,9 +12,9 @@ using System.Text;
 using System.Threading;
 using System.Windows.Forms;
 
-[assembly: AssemblyTitle("기렌의 야망 지온의 계보 한글 패치 v1.0")]
-[assembly: AssemblyProduct("기렌의 야망 지온의 계보 한글 패치 v1.0")]
-[assembly: AssemblyVersion("1.0.0.0")]
+[assembly: AssemblyTitle("기렌의 야망 지온의 계보 한글 패치 v1.1")]
+[assembly: AssemblyProduct("기렌의 야망 지온의 계보 한글 패치 v1.1")]
+[assembly: AssemblyVersion("1.1.0.0")]
 
 class Disc
 {
@@ -23,13 +23,13 @@ class Disc
 
 static class Info
 {
-    public const string Title = "기렌의 야망 지온의 계보 한글 패치 v1.0", Url = "https://github.com/hollantopia/gihren-korean-patch", OutDir = "한글판";
+    public const string Title = "기렌의 야망 지온의 계보 한글 패치 v1.1", Url = "https://github.com/hollantopia/gihren-korean-patch", OutDir = "한글판";
     public const string Filter = "디스크 이미지 (*.img, *.bin)|*.img;*.bin";
     // 원본과 한글판은 크기가 같다. 어느 디스크인지는 크기로 가리고, 맞는 원본인지는 MD5로 확인한다
     public static readonly Disc[] Discs =
     {
-        new Disc { Name = "디스크 1 (지구연방군)", Size = 733976880L, Patch = "Gihren_KO_v1.0_disc1.xdelta", PatchMd5 = "d2af51f46310e86a47046eea3d659d29", SrcMd5 = "7cfc212f7735c9ebaf3a3e014f7186b7", OutMd5 = "c352b3a5a9609801901ffa19f71b391a", Gap = "68:10:61", Start = "68:12:61" },
-        new Disc { Name = "디스크 2 (지온 공국군)", Size = 737965872L, Patch = "Gihren_KO_v1.0_disc2.xdelta", PatchMd5 = "ff3038ec4295f659065cc925654eb953", SrcMd5 = "552bb7c2753cd2b2d5ee966467a088fe", OutMd5 = "277083f3df009eb337f1aca515fc8864", Gap = "68:28:66", Start = "68:30:66" },
+        new Disc { Name = "디스크 1 (지구연방군)", Size = 733976880L, Patch = "Gihren_KO_v1.1_disc1.xdelta", PatchMd5 = "4824c60befa1710b6b5f50b5fbe826fb", SrcMd5 = "7cfc212f7735c9ebaf3a3e014f7186b7", OutMd5 = "c28bff105bff79d49b562381b421edf9", Gap = "68:10:61", Start = "68:12:61" },
+        new Disc { Name = "디스크 2 (지온 공국군)", Size = 737965872L, Patch = "Gihren_KO_v1.1_disc2.xdelta", PatchMd5 = "0529d72dc375071ba29597e25a82f9bf", SrcMd5 = "552bb7c2753cd2b2d5ee966467a088fe", OutMd5 = "54590b25bd77545b9af4777455e9aaff", Gap = "68:28:66", Start = "68:30:66" },
     };
     public static int Find(string f) { long n; try { n = new FileInfo(f).Length; } catch (Exception) { return -1; } return Array.FindIndex(Discs, d => d.Size == n); }
     // 폴더에서 디스크 이미지를 찾는다. 같은 크기가 둘 이상이면 첫 번째
